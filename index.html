@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title> For You🤘🏻</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    color: #c9d6c0;
+    font-family: 'Courier New', monospace;
+    background-color: #0d0d0d;
+    background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.3599)),url(background2.jpg);
+    background-size: cover;
+    background-position: center;
+}
+h1 {
+    margin: 0;
+    padding-top: 30px;
+    letter-spacing: 2px;
+    color: #ff2a2a;
+}
+#player {
+    display: none;
+    position: absolute;
+    top: 300px;
+    left: calc(50% + 300px);
+    transform: translateX(-50%);
+    width: 320px;
+    height: 80px;
+    border: none;
+    border-radius: 12px;
+}
+.herz {
+    font-size: 300px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 30px red);
+    transition: transform 0.2s;
+}
+.herz:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+.leiste {
+    position: absolute;
+    bottom: 90px;
+    width: 100%;
+    text-align: center;
+} 
+.klein {
+    font-size: 60px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 0 15px;
+    transition: transform 0.2s;
+}
+.klein:hover {
+    transform: scale(1.3);
+}
+#nachricht {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    font-size: 28px;
+    margin: 0;
+}
+</style>
+</head>
+<body>
+    <h1> For you, My Love (Ronny pony) 🤘🏻💕</h1>
+    <iframe id="player" src="" allow="encrypted-media"></iframe>
+    <button class="herz" onclick="spiele('0bTLGlCqwZXwJGWGE2Dywg'); zeigeNachricht()">❤️</button>
+    <div class="leiste">
+        <button class="klein" onclick="spiele('2Y0Zb2iYC5mys5z44zjkNM'); zeigeNachricht()">🔥</button>
+        <button class="klein" onclick="spiele('5O8L4I2S4izFGDjvP7xAKv'); zeigeNachricht()">🎸</button>
+        <button class="klein" onclick="stoppe()">⏹️</button>
+        </div>
+        <p id="nachricht">Klick auf das Herz 🤘</p>
+        <script>
+            const nachrichten =["Du bist ein suesslimuesli",
+                "Du bist sehhrrr schlau",
+                "DU SCHNARCHTS IM SCHLAF  (ich verzeih dir)",
+                "Du bist sehr nicht nervig",
+                "Ich mag dein aussehen besonders deine aeugchen",
+"Du bist so unglaublich hübsch.",
+"Deine roten Haare sind einfach wunderschön.",
+"Deine braunen Augen sind so unfassbar schön.",
+"Ich könnte dich stundenlang anschauen.",
+"Du bist der hübscheste Junge überhaupt.",
+"Dein Lächeln macht mich jedes Mal glücklich.",
+"Du siehst einfach immer gut aus.",
+"Deine Augen haben etwas ganz Besonderes.",
+"Ich liebe deine Haarfarbe.",
+"Du bist so süß, dass es schon unfair ist.",
+"Du hast das schönste Gesicht.",
+"Ich liebe deinen Style.",
+"Dir steht einfach alles.",
+"Du bist mein persönlicher Pretty Boy.",
+"Du bist sogar hübsch, wenn du es selbst nicht merkst.",
+"Ich liebe es, dich anzuschauen.",
+"Deine Augen sind wie Schokolade.",
+"Du hast so eine schöne Ausstrahlung.",
+"Du bist mein Lieblingsmensch zum Anschauen.",
+"Ich finde dich jeden Tag aufs Neue attraktiv.",
+"Du bist so unglaublich lieb.",
+"Du hast ein wunderschönes Herz.",
+"Du bist einer der nettesten Menschen, die ich kenne.",
+"Ich liebe deine Art.",
+"Du bringst mich immer zum Lächeln.",
+"Du bist so verständnisvoll.",
+"Ich fühle mich bei dir wohl.",
+"Du bist ein Mensch, auf den man stolz sein kann.",
+"Du hast so eine tolle Persönlichkeit.",
+"Du bist viel wertvoller, als du denkst.",
+"Ich liebe deinen Humor.",
+"Du bist einfach etwas Besonderes.",
+"Du hast eine unglaublich süße Seite.",
+"Du bist so aufmerksam.",
+"Du schaffst es, meinen Tag besser zu machen.",
+"Du bist ein wundervoller Freund.",
+"Ich bewundere deine Geduld.",
+"Du hast ein Herz aus Gold.",
+"Du bist so angenehm, einfach du selbst zu sein.",
+"Ich bin froh, dass es dich gibt.",
+"Ich finde es so cool, dass du deine eigenen PCs baust.",
+"Du bist unglaublich talentiert.",
+"Ich liebe es, wie viel du über PCs weißt.",
+"Du bist echt intelligent.",
+"Ich finde deine Leidenschaft so attraktiv.",
+"Du kannst aus einzelnen Teilen etwas richtig Cooles erschaffen.",
+"Ich bewundere dein technisches Wissen.",
+"Du bist mein Lieblingsnerd.",
+"Ich finde es süß, wie sehr du dich für deine Hobbys begeistern kannst.",
+"Du hast echt was im Kopf.",
+"Deine Kreativität ist bewundernswert.",
+"Ich finde es toll, dass du so geschickt bist.",
+"Du gibst nicht einfach auf, wenn etwas nicht funktioniert.",
+"Du hast richtig viel drauf.",
+"Ich könnte dir stundenlang beim PC-Bauen zuschauen.",
+"Du bist einfach ein kleiner Technik-Gott.",
+"Ich liebe es, wenn du mir etwas über deine PCs erzählst.",
+"Du hast so viel Ahnung von deinem Hobby.",
+"Du kannst echt stolz auf dich sein.",
+"Dein Gehirn ist genauso beeindruckend wie dein Aussehen.",
+"Du bist so stark.",
+"Ich fühle mich bei dir sicher.",
+"Deine Stärke beeindruckt mich.",
+"Du bist mein starker Junge.",
+"Ich liebe es, wenn du mich festhältst.",
+"Du hast so eine schöne, starke Ausstrahlung.",
+"Du kannst so viel schaffen, wenn du an dich glaubst.",
+"Ich bewundere, wie du mit schwierigen Situationen umgehst.",
+"Du bist stärker, als du denkst.",
+"Ich bin stolz auf dich.",
+"Du bist mein Lieblingsmensch.",
+"Ich habe wirklich den süßesten Freund.",
+"Ich könnte dich den ganzen Tag knuddeln.",
+"Deine Umarmungen sind mein Lieblingsort.",
+"Du bist mein Glückskeks.",
+"Ich liebe einfach alles an dir.",
+"Du bist mein schönster Zufall.",
+"Ich bekomme immer noch Schmetterlinge wegen dir.",
+"Ich würde dich immer wieder wählen.",
+"Du bist mein persönlicher Lieblingsmensch auf dieser Welt.",
+"Ich liebe es, deine Freundin zu sein.",
+"Du machst mein Leben schöner.",
+"Ich könnte mich jeden Tag neu in dich verlieben.",
+"Du bist mein süßer rothaariger Junge.",
+"Ich will nie aufhören, dich anzuschauen.",
+"Du bist mein Zuhause.",
+"Ich liebe jede kleine Sache an dir.",
+"Du bist mein Lieblingsgedanke.",
+"Ich bin so glücklich, dich zu haben.",
+"Du bist einfach mein Traumjunge.",
+"Deine roten Haare und braunen Augen sind eine unschlagbare Kombination.",
+"Du bist wie ein wandelnder Green Flag.",
+"Ich liebe es, wie du dich für Dinge begeistern kannst.",
+"Du bist gleichzeitig so stark und so unglaublich süß.",
+"Dein Style macht dich noch attraktiver.",
+"Du bist mein Lieblingsnerd mit den schönsten Augen.",
+"Ich wünschte, du könntest dich einmal durch meine Augen sehen, damit du weißt, wie wunderschön du bist.",
+"Du musst dich nicht einmal anstrengen, um mich glücklich zu machen.",
+"Ich hoffe, du weißt, wie besonders du für mich bist.",
+"Egal wie oft ich es dir sage, du wirst niemals aufhören, wunderschön für mich zu sein."
+];
+function spiele(id) {
+    const player = document.getElementById("player");
+    player.src = "https://open.spotify.com/embed/track/" + encodeURIComponent(id);
+    player.style.display = "block";
+}
+function stoppe() {
+    const player = document.getElementById("player");
+    player.src = "";
+    player.style.display= "none";
+}
+function zeigeNachricht () {
+    const zufall = Math.floor(Math.random() * nachrichten.length);
+    document.getElementById("nachricht").textContent = nachrichten[zufall];
+}
+</script>
+</body>
+</html>
